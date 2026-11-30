@@ -1,0 +1,37 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    expose:
+      - "8000"
+    environment:
+      SAFARSAATHI_GTFS_DB: "${SAFARSAATHI_GTFS_DB:-/app/backend/data/gtfs/bmtc.sqlite}"
+      SAFARSAATHI_GTFS_ZIP: "${SAFARSAATHI_GTFS_ZIP:-/app/backend/data/gtfs/bus.zip}"
+      SAFARSAATHI_AUTO_IMPORT_GTFS: "${SAFARSAATHI_AUTO_IMPORT_GTFS:-true}"
+      SAFARSAATHI_GTFS_URL: "${SAFARSAATHI_GTFS_URL:-https://github.com/reclaimchennai/India_GTFS/raw/refs/heads/main/karnataka/bengaluru/bus.zip}"
+      CORS_ALLOWED_ORIGINS: "${CORS_ALLOWED_ORIGINS:-http://localhost:3000,http://127.0.0.1:3000,http://localhost:5173,http://127.0.0.1:5173}"
+      DEFAULT_KN_TTS_VOICE: "${DEFAULT_KN_TTS_VOICE:-kn-IN-SapnaNeural}"
+    volumes:
+      - namma_gtfs_data:/app/backend/data/gtfs
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "${APP_PORT:-3000}:3000"
+
+volumes:
+  namma_gtfs_data:

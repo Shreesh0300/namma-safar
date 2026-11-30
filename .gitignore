@@ -1,0 +1,30 @@
+# Node / Vite
+node_modules/
+dist/
+.vite/
+*.tsbuildinfo
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# GTFS downloaded feeds and generated SQLite databases
+backend/data/gtfs/*.zip
+backend/data/gtfs/*.sqlite*
+backend/data/gtfs/*.db*
+backend/data/gtfs/*.tmp*
+backend/data/gtfs/*.part
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

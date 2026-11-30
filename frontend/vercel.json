@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "https://nammasafar.onrender.com/api/$1"
+    }
+  ]
+}
